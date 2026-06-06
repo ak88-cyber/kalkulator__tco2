@@ -1,0 +1,6 @@
+{
+  "name": "Kalkulator Biaya Mobil",
+  "description": "Kalkulator sederhana membandingkan biaya kepemilikan mobil listrik, hibrida, dan BBM di Indonesia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

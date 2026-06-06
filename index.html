@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Biaya Kepemilikan Mobil</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;850&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col items-center justify-center p-3 md:p-8 selection:bg-indigo-100">
+    
+    <!-- Phone / Standalone Frame layout -->
+    <div class="w-full max-w-md bg-white text-slate-800 rounded-none overflow-hidden shadow-2xl flex flex-col relative">
+        
+        <!-- Header Dashboard with Vibrant Indigo Gradient -->
+        <header class="bg-indigo-600 text-white p-5 rounded-b-3xl shadow-lg relative overflow-hidden shrink-0">
+            <div class="absolute right-0 top-0 w-32 h-32 bg-indigo-400/20 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="flex justify-between items-center mb-1.5 select-none text-white/90">
+                <span class="text-[9px] font-black tracking-widest uppercase opacity-80">Kalkulator</span>
+                <div class="w-8 h-8 rounded-full bg-indigo-400/30 flex items-center justify-center border border-indigo-400/40 text-xs">🚗</div>
+            </div>
+            <h1 class="text-2xl font-black leading-tight tracking-tight text-white flex items-center gap-1.5">
+                Biaya Kepemilikan Mobil
+            </h1>
+            <p class="text-[11px] text-indigo-100 mt-1 font-medium">Bandingkan biaya kepemilikan EV vs Hybrid vs ICE</p>
+        </header>
+
+        <!-- Dynamic scrollable body -->
+        <div class="p-4 flex-1 space-y-4 overflow-y-auto max-h-[70vh] md:max-h-[640px]">
+            
+            <!-- Daily Distance (Jarak Tempuh Harian) -->
+            <div class="bg-slate-100 p-4 rounded-2xl border border-slate-200">
+                <div class="flex justify-between items-center mb-2">
+                    <label class="text-xs font-bold uppercase text-slate-500">Jarak Tempuh Harian</label>
+                    <div class="flex items-baseline gap-1 bg-white px-3 py-1 rounded-xl border border-slate-200 shadow-sm">
+                        <span id="distance-display" class="font-mono text-xl font-black text-indigo-600">50</span>
+                        <span class="text-[10px] font-bold text-slate-500">km/hari</span>
+                    </div>
+                </div>
+
+                <!-- Range Slider -->
+                <input type="range" id="distance-slider" min="5" max="300" step="5" value="50" class="w-full h-2 bg-indigo-100 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+
+                <!-- Quick Presets -->
+                <div class="grid grid-cols-4 gap-1.5 pt-1.5">
+                    <button onclick="setDistance(15)" class="text-[10px] font-bold py-1.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-colors">15 km</button>
+                    <button onclick="setDistance(45)" class="text-[10px] font-bold py-1.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-colors">45 km</button>
+                    <button onclick="setDistance(90)" class="text-[10px] font-bold py-1.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-colors">90 km</button>
+                    <button onclick="setDistance(150)" class="text-[10px] font-bold py-1.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-colors">150 km</button>
+                </div>
+
+                <!-- Distance Stats -->
+                <div class="grid grid-cols-2 gap-3 border-t border-slate-200/60 pt-3 text-xs mt-3">
+                    <div>
+                        <span class="text-slate-400 block text-[9px] uppercase font-semibold tracking-wider">Bulanan</span>
+                        <span id="monthly-distance-txt" class="font-black text-slate-800 font-mono text-[12px]">1.520 km</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[9px] uppercase font-semibold tracking-wider">Tahunan</span>
+                        <span id="yearly-distance-txt" class="font-black text-slate-800 font-mono text-[12px]">18.250 km</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Switchers (Mode) -->
+            <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+                <button onclick="changeViewTab('monthly')" id="tab-monthly" class="flex-1 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white transition-all font-sans shadow-md shadow-indigo-600/10">Bulanan</button>
+                <button onclick="changeViewTab('yearly')" id="tab-yearly" class="flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-500 hover:text-slate-800 transition-all font-sans">Tahunan</button>
+            </div>
+
+            <!-- SVG Visual Chart Comparisons -->
+            <div class="bg-white border border-slate-100 p-4 rounded-2xl shadow-xs space-y-3">
+                <div class="flex justify-between items-center text-slate-600">
+                    <h3 class="text-xs font-extrabold uppercase tracking-widest flex items-center gap-1.5">
+                        📈 Grafik Biaya (<span id="chart-title">Bulanan</span>)
+                    </h3>
+                    <span class="text-[9px] font-bold text-slate-400 flex items-center gap-0.5">Rendah = Hemat</span>
+                </div>
+                
+                <div id="chart-bars-container" class="space-y-3 pt-2">
+                    <!-- Bars populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Keterangan Sederhana Skenario (ONLY EV-1, EV-2, EV-3) -->
+            <div class="bg-indigo-50 border border-indigo-100/50 rounded-2xl p-4.5 space-y-3.5 text-left">
+                <div class="flex items-center gap-2 pb-1.5 border-b border-indigo-100/50">
+                    <span class="text-xs font-extrabold text-indigo-800 tracking-wide uppercase flex items-center gap-1.5">
+                        📝 Keterangan Sederhana Skenario
+                    </span>
+                </div>
+                <div class="space-y-2.5 text-[11px] leading-relaxed text-slate-700 font-medium">
+                    <div class="flex gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+                        <span>
+                            <strong class="text-emerald-700 font-bold">Mobil Listrik (1):</strong> Dengan insentif PKB dan isi daya di rumah.
+                        </span>
+                    </div>
+                    <div class="flex gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-teal-500 mt-1.5 shrink-0"></span>
+                        <span>
+                            <strong class="text-teal-700 font-bold">Mobil Listrik (2):</strong> Bayar PKB (100 %) dan isi daya di rumah.
+                        </span>
+                    </div>
+                    <div class="flex gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-sky-500 mt-1.5 shrink-0"></span>
+                        <span>
+                            <strong class="text-sky-700 font-bold">Mobil Listrik (3):</strong> Bayar PKB (100 %) dan isi daya di SPKLU.
+                        </span>
+                    </div>
+                </div>
+                <div class="pt-2 border-t border-indigo-100/60 flex justify-center text-[9.5px] text-indigo-400 font-bold">
+                    🚗 Estimasi penggunaan mobil tahun ke-1 hingga ke-5
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Area -->
+        <footer class="bg-slate-50 border-t border-slate-100 p-3 text-center text-[10px] text-slate-400 select-none font-medium">
+        </footer>
+    </div>
+
+    <!-- Script Entry point -->
+    <script src="app.js" defer></script>
+</body>
+</html>
